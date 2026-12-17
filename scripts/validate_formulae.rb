@@ -86,9 +86,10 @@ formulae.each do |path|
   fail_with("#{rel}: missing def install") unless content.match?(/^\s+def install\b/)
   fail_with("#{rel}: missing test do") unless content.match?(/^\s+test do\b/)
 
-  version_match = content.match(/^\s+version\s+"([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?)"/)
-  fail_with("#{rel}: missing or invalid semver version") unless version_match
-  version = version_match[1]
+  explicit_version = content.match(/^\s+version\s+"([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?)"/)&.[](1)
+  url_versions = content.scan(%r{/releases/download/v([0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?)/}).flatten.uniq
+  fail_with("#{rel}: URLs must all reference the same semver tag") if url_versions.size != 1
+  version = explicit_version || url_versions.first
 
   # 3. URL and SHA-256 pairs
   pairs = []

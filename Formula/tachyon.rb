@@ -1,7 +1,6 @@
 class Tachyon < Formula
   desc "Single-binary world geocoder in Rust, Photon API compatible"
   homepage "https://github.com/marselnenaj/tachyon"
-  version "0.2.4"
   license "MIT"
 
   on_macos do
