@@ -5,10 +5,9 @@ class Tachyon < Formula
   license "MIT"
 
   on_macos do
-    on_arm do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-apple-darwin.tar.gz"
-      sha256 "a398bee5b1b24dcd6923fc190438897b35ad493f0876ea54731113522734dddb"
-    end
+    depends_on arch: :arm64
+    url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-apple-darwin.tar.gz"
+    sha256 "a398bee5b1b24dcd6923fc190438897b35ad493f0876ea54731113522734dddb"
   end
 
   on_linux do
@@ -27,6 +26,17 @@ class Tachyon < Formula
   end
 
   test do
-    assert_match "tachyon", shell_output("#{bin}/tachyon --help")
+    assert_match "tachyon build", shell_output("#{bin}/tachyon --help", 2)
+
+    (testpath/"places.csv").write <<~CSV
+      name,lat,lon
+      Vienna,48.2082,16.3738
+    CSV
+    out = testpath/"shards"
+    out.mkpath
+
+    system bin/"tachyon", "build", "--txt", testpath/"places.csv", "--cc", "at", "--out", out
+    assert_match "1 entries", shell_output("#{bin}/tachyon info --data #{out}")
+    assert_match "Vienna", shell_output("#{bin}/tachyon query --data #{out} Vienna")
   end
 end

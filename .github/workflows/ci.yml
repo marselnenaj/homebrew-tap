@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Formulae
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check Ruby syntax
+        run: |
+          set -euo pipefail
+          for f in Formula/*.rb scripts/*.rb; do
+            ruby -c "$f"
+          done
+
+      - name: Validate formula structure, URLs, and SHA-256 digests
+        run: ruby scripts/validate_formulae.rb --verify-remote
+
+  brew-test:
+    name: Homebrew Audit & Test (${{ matrix.os }})
+    needs: [validate]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure Homebrew environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+          elif [ -x /opt/homebrew/bin/brew ]; then
+            echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Tap local checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAP_DIR="$(brew --repository)/Library/Taps/marselnenaj/homebrew-tap"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Style and audit formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew style --formula marselnenaj/tap/tachyon
+          brew audit --formula marselnenaj/tap/tachyon
+
+      - name: Install and test formula
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install --verbose marselnenaj/tap/tachyon
+          brew test --verbose marselnenaj/tap/tachyon
