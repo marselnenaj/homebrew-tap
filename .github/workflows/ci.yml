@@ -62,6 +62,7 @@ jobs:
           rm -rf "$TAP_DIR"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust marselnenaj/tap
 
       - name: Style and audit formula
         shell: bash
