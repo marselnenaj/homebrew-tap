@@ -6,8 +6,11 @@ class Tachyon < Formula
 
   on_macos do
     depends_on arch: :arm64
-    url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-apple-darwin.tar.gz"
-    sha256 "a398bee5b1b24dcd6923fc190438897b35ad493f0876ea54731113522734dddb"
+
+    on_arm do
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-apple-darwin.tar.gz"
+      sha256 "a398bee5b1b24dcd6923fc190438897b35ad493f0876ea54731113522734dddb"
+    end
   end
 
   on_linux do
