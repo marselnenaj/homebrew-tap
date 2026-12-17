@@ -7,19 +7,19 @@ class Tachyon < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-apple-darwin.tar.gz"
-      sha256 "a398bee5b1b24dcd6923fc190438897b35ad493f0876ea54731113522734dddb"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.5/tachyon-v0.2.5-aarch64-apple-darwin.tar.gz"
+      sha256 "c3565f9a420a03640e09b706536ef11053151244c90d182a8c1aae05df6bd6b9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "f89af4cd97821aeae8e83005d0585a0c014599a2432078d39b472c33c4bb884b"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.5/tachyon-v0.2.5-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "8c05eb7f7bfc7b3c07ba64a44436ef9c7b7fa77d649262fdc9f78bd35a6670b9"
     end
     on_intel do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.4/tachyon-v0.2.4-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "00b2bbe51c89d9bc962f0a32372fbd6c0becc09760872b4f51e14eaf18f1ff02"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.5/tachyon-v0.2.5-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "4a812a33175b906dc4f3333eb546f03bffde01af28cda0775c054243354fe812"
     end
   end
 
