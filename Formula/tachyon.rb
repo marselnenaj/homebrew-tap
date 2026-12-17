@@ -28,7 +28,7 @@ class Tachyon < Formula
   end
 
   test do
-    assert_match "tachyon build", shell_output("#{bin}/tachyon --help", 2)
+    assert_match "tachyon build", shell_output("#{bin}/tachyon --help 2>&1", 2)
 
     (testpath/"places.csv").write <<~CSV
       name,lat,lon
