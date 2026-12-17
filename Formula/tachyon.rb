@@ -1,24 +1,24 @@
 class Tachyon < Formula
   desc "Single-binary world geocoder in Rust, Photon API compatible"
   homepage "https://github.com/marselnenaj/tachyon"
-  version "0.2.7"
+  version "0.2.8"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.7/tachyon-v0.2.7-aarch64-apple-darwin.tar.gz"
-      sha256 "60397902c64903a5938c3e6f5f1e01edefb28e3cabcab5e164ebdf9230301a3a"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.8/tachyon-v0.2.8-aarch64-apple-darwin.tar.gz"
+      sha256 "b8b06093554f6cc7d7f9e4cbd80eaa015fc3e6517c41579f552303f7e5e54e0a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.7/tachyon-v0.2.7-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "4a8313ec0c8feba545e98d868e7e87f328f3f80e4b318cdf563b6f51644f97e1"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.8/tachyon-v0.2.8-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "8fcf24ff853676384194f2cf8a6fbaec306b572f351817ca802f0e8364015444"
     end
     on_intel do
-      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.7/tachyon-v0.2.7-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "519fdff6d836d67e0f96847f0efd16df8268f353d204985a92598805f07f8522"
+      url "https://github.com/marselnenaj/tachyon/releases/download/v0.2.8/tachyon-v0.2.8-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "29e419c58b19d5ec91a22f277d633ff97bb02cc268292d56a784878c27594bbf"
     end
   end
 
